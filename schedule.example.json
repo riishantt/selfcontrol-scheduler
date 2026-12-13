@@ -1,0 +1,26 @@
+{
+  "_comment": "days: 'all' | 'weekdays' | 'weekends' | ['mon','tue',...]. Times are 24h local HH:MM (end may be 24:00). Overnight ranges (22:00 -> 06:00) allowed. all_day: true instead of start/end. Edits apply at the NEXT segment boundary; the daemon re-reads this file every 10 min.",
+  "max_segment_minutes": 1440,
+  "rules": [
+    {
+      "name": "news - always",
+      "sites": ["reddit.com", "news.ycombinator.com"],
+      "days": "all",
+      "all_day": true
+    },
+    {
+      "name": "social - open only 22:00-24:00",
+      "sites": ["x.com", "instagram.com", "pinterest.com"],
+      "days": "all",
+      "start": "00:00",
+      "end": "22:00"
+    },
+    {
+      "name": "youtube - open after 19:00 on weekdays",
+      "sites": ["youtube.com"],
+      "days": "weekdays",
+      "start": "00:00",
+      "end": "19:00"
+    }
+  ]
+}

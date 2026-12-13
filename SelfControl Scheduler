@@ -1,0 +1,8 @@
+#!/bin/bash
+# SelfControl Scheduler: launchd entry point for sc_scheduler.py.
+#
+# The LaunchDaemon runs this script instead of python3 directly, so that
+# System Settings > Login Items lists it as "SelfControl Scheduler" rather
+# than under the name of python3's signer, "Python Software Foundation".
+exec /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 \
+  /Library/Rishant/Claude-Projects/SelfControl-Scheduler/sc_scheduler.py "$@"

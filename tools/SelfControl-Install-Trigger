@@ -1,0 +1,17 @@
+#!/bin/bash
+# One-shot trigger: runs install.sh once, resumes the scheduler, then
+# unloads and deletes itself (and this script) so it never fires again.
+#
+# Cleanup order matters: `launchctl bootout` on the job that is currently
+# running THIS script kills the process immediately, so any commands after
+# it never execute. Delete files first, bootout last.
+set -e
+LABEL="com.rishant.selfcontrol-install-trigger"
+PLIST="/Library/LaunchDaemons/${LABEL}.plist"
+
+/Library/Rishant/Claude-Projects/SelfControl-Scheduler/install.sh
+/Library/Rishant/Claude-Projects/SelfControl-Scheduler/sc_scheduler.py resume
+
+rm -f "/Library/Rishant/Claude-Projects/SelfControl-Scheduler/tools/SelfControl-Install-Trigger"
+rm -f "${PLIST}"
+launchctl bootout system "${PLIST}" 2>/dev/null || true

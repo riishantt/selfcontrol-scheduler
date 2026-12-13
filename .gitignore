@@ -1,0 +1,10 @@
+# your own schedule stays private; start from schedule.example.json
+schedule.json
+schedule.*.json
+!schedule.example.json
+*.bak
+*.bak-*
+state/
+logs/
+__pycache__/
+.DS_Store
